@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lylian Lemaitre | Portfolio BTS SIO SISR</title>
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--tx:#161c28;--mut:#5b6678;--ac:#4f46e5;--ac2:#06b6d4;--bd:#e1e5ee;--chip:#eef0ff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1118;--card:#171b25;--tx:#e8ecf4;--mut:#98a3b6;--ac:#8b85ff;--ac2:#22d3ee;--bd:#262c3a;--chip:#232850}}
+:root[data-theme="dark"]{--bg:#0e1118;--card:#171b25;--tx:#e8ecf4;--mut:#98a3b6;--ac:#8b85ff;--ac2:#22d3ee;--bd:#262c3a;--chip:#232850}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--ac)}
+.top{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--bd);padding-top:env(safe-area-inset-top,0px)}
+.top div{max-width:1040px;margin:auto;display:flex;align-items:center;gap:18px;padding:10px 20px;flex-wrap:wrap}
+.logo{font-weight:700;margin-right:auto}
+.logo span{color:var(--ac)}
+.top a.t{text-decoration:none;color:var(--mut);font-size:.93rem;padding:6px 10px;border-radius:8px}
+.top a.t:hover{color:var(--tx)}
+.top a.t.on{background:var(--chip);color:var(--ac);font-weight:600}
+main{max-width:1040px;margin:auto;padding:0 20px 56px}
+.hero{margin:28px 0;padding:44px 32px;border-radius:20px;color:#fff;background:linear-gradient(135deg,#4f46e5,#06b6d4)}
+.hero h1{margin:0 0 8px;font-size:clamp(1.9rem,5vw,3rem);line-height:1.1}
+.hero p{margin:0 0 18px;max-width:620px;opacity:.95;font-size:1.08rem}
+.btn{display:inline-block;padding:10px 20px;border-radius:999px;background:#fff;color:#2b2f8f;text-decoration:none;font-weight:600;margin:0 8px 8px 0;border:0;cursor:pointer;font-size:1rem}
+.btn.alt{background:transparent;color:#fff;border:1.5px solid #fff}
+.btn.d{background:var(--ac);color:#fff}
+h2{font-size:1.6rem;margin:30px 0 6px}
+.sub{color:var(--mut);margin:0 0 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:20px;transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(40,40,90,.12)}
+.card h3{margin:0 0 8px;font-size:1.12rem}
+.card p{margin:6px 0}
+.chip{display:inline-block;font-size:.78rem;padding:3px 10px;border-radius:999px;background:var(--chip);color:var(--ac);margin:2px 4px 2px 0;font-weight:600}
+.chip.k{background:var(--bd);color:var(--mut);font-weight:500}
+.lbl{font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);margin:14px 0 4px;font-weight:700}
+ol,ul{margin:6px 0;padding-left:22px}
+li{margin:4px 0}
+.todo{color:var(--mut);font-style:italic}
+.wrap{overflow-x:auto;border:1px solid var(--bd);border-radius:14px;background:var(--card)}
+table{border-collapse:collapse;width:100%;min-width:760px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--bd);font-size:.88rem;text-align:left;vertical-align:top}
+th{background:var(--chip);color:var(--ac)}
+td.c{text-align:center;color:var(--ac);font-weight:700}
+tr.bl td{background:var(--bg);font-weight:700}
+.tabs{display:flex;gap:8px;margin:0 0 16px;flex-wrap:wrap}
+.tabs a{padding:7px 14px;border-radius:999px;border:1px solid var(--bd);text-decoration:none;color:var(--mut);background:var(--card)}
+.tabs a.on{background:var(--ac);border-color:var(--ac);color:#fff}
+form{display:grid;gap:12px;max-width:560px}
+input,textarea{width:100%;padding:11px 12px;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--tx);font:inherit}
+.stats{display:flex;gap:28px;flex-wrap:wrap;margin-top:14px}
+.stats b{display:block;font-size:1.6rem}
+footer{text-align:center;color:var(--mut);font-size:.85rem;padding:20px}
+@media print{.top,.btn,footer{display:none}}
+</style>
+</head>
+<body>
+<div class="top"><div id="nav"></div></div>
+<main id="main"></main>
+<footer>© 2026 Lylian Lemaitre · BTS SIO option SISR</footer>
+<script>
+var TABS=[["accueil","Accueil"],["veille","Veille"],["stage","Stage"],["projets","Projets"],["contact","Contact"],["e5","Épreuve E5 – Synthèse"]];
+
+var COMP=[
+["B1.1","Gérer le patrimoine informatique"],
+["B1.2","Répondre aux incidents et aux demandes d’assistance"],
+["B1.3","Développer la présence en ligne de l’organisation"],
+["B1.4","Travailler en mode projet"],
+["B1.5","Mettre à disposition des utilisateurs un service informatique"],
+["B1.6","Organiser son développement professionnel"],
+["B2.1","Concevoir une solution d’infrastructure réseau"],
+["B2.2","Installer, tester et déployer une solution d’infrastructure réseau"],
+["B2.3","Exploiter, dépanner et superviser une solution d’infrastructure réseau"],
+["B3.1","Protéger les données à caractère personnel"],
+["B3.2","Préserver l’identité numérique de l’organisation"],
+["B3.3","Sécuriser les équipements et les usages des utilisateurs"],
+["B3.4","Garantir la disponibilité, l’intégrité et la confidentialité des services informatiques"],
+["B3.5","Assurer la cybersécurité d’une solution d’infrastructure réseau"]
+];
+var BLOC=[["B1","Bloc 1 · Support et mise à disposition de services"],["B2","Bloc 2 · Administration des systèmes et réseaux (SISR)"],["B3","Bloc 3 · Cybersécurité"]];
+
+/* Réalisations : source unique pour les fiches et le tableau de synthèse */
+var REAL=[
+{id:"P1",type:"Projet",titre:"Gestion automatisée et sécurisée des utilisateurs",
+ ctx:"Automatiser la passerelle entre un annuaire d’entreprise (Active Directory) et un serveur de bases de données (MariaDB) : extraction des utilisateurs, génération d’identifiants et de mots de passe sécurisés, création de bases isolées et privées sous Rocky Linux 9.5.",
+ etapes:["<b>Extraction (PowerShell)</b> : station Windows 10 intégrée au domaine, export des utilisateurs des OU Perpignan et Toulouse vers un fichier CSV.","<b>Normalisation et sécurisation (Python)</b> : nettoyage des noms (accents, espaces, tirets, prénoms composés), identifiants uniques de type pnom, mots de passe robustes (12 caractères minimum, contraintes strictes).","<b>Automatisation SQL (MariaDB)</b> : transformation du fichier de logins en ordres SQL, création automatique des bases individuelles db_nom_p avec le principe du moindre privilège."],
+ tech:["PowerShell","Python 3","SQL / MariaDB","Active Directory","Windows Server","Rocky Linux 9.5","VS Code"],
+ comp:["B1.5","B2.2","B2.3","B3.1","B3.3"],
+ just:{"B1.5":"chaque utilisateur dispose automatiquement de sa base de données.","B2.2":"déploiement des scripts et du serveur MariaDB sous Rocky Linux.","B2.3":"exploitation du flux AD → CSV → SQL, entièrement scripté.","B3.1":"mots de passe conformes à la politique et données utilisateurs traitées dans le respect du RGPD.","B3.3":"moindre privilège : chaque compte n’accède qu’à sa propre base."}},
+{id:"P2",type:"AP 1ère année",titre:"Conteneurisation et haute disponibilité (Docker)",
+ ctx:"Série de 7 travaux pratiques Docker (avril 2026) sur une VM Rocky Linux 9.5 et un poste Windows : installer Docker, gérer images, conteneurs, réseaux et volumes, administrer avec Portainer, puis orchestrer une application avec Docker Compose.",
+ etapes:["<b>Étape 1 · Installation de Docker sous Rocky Linux</b> : mise à jour, dépôt docker-ce, installation, démarrage automatique du service, test avec hello-world, puis cycle de vie des images et des conteneurs (pull, run, stop, rm, commit).","<b>Étape 2 · Réseaux Docker</b> : deux réseaux isolés (res1 et res2) et quatre conteneurs, tests de communication par nom (DNS interne), conteneur relié à deux réseaux, diagnostic avec network inspect, logs et nslookup.","<b>Étape 3 · Administration avec Portainer</b> : déploiement de Portainer, serveur nginx avec redirection de port, volume monté, réseau privé entre deux conteneurs, MariaDB avec variable d’environnement, consultation des logs.","<b>Étape 4 · Apache et volumes</b> : plusieurs conteneurs httpd personnalisés, bind mount et volumes nommés (en ligne de commande puis via Portainer), persistance des données après suppression du conteneur.","<b>Étape 5 · Communication entre conteneurs</b> : MariaDB et phpMyAdmin sur un réseau dédié ; le port 3306 de l’hôte étant déjà utilisé, le conteneur a été relancé avec un autre port publié.","<b>Étape 6 · Docker Compose</b> : démarrage orchestré de MariaDB et phpMyAdmin (services, noms de conteneurs, adresses IP internes).","<b>Étape 7 · Docker Desktop sous Windows 10/11</b> : installation, tests avec hello-world et nginx, gestion de l’état et des logs, comparaison avec Rocky Linux.","<b>Haute disponibilité</b> : architecture décrite dans Docker Compose, répartiteur de charge HAProxy en round-robin sur deux serveurs web redondants reliés à une base unique."],
+ docs:[["Étape 1 : installation de Docker et premiers pas",""],["Étape 2 : les réseaux sous Docker",""],["Étape 3 : Portainer",""],["Étape 4 : conteneurs Apache, images et volumes",""],["Étape 5 : communication entre conteneurs (MariaDB et phpMyAdmin)",""],["Étape 6 : Docker Compose",""],["Étape 7 : Docker sous Windows 10/11",""]],
+ tech:["Docker","Docker Compose","Portainer","Rocky Linux 9.5","Docker Desktop","Apache httpd","nginx","MariaDB","phpMyAdmin","HAProxy"],
+ comp:["B1.5","B2.1","B2.2","B2.3","B3.4","B3.5"],
+ just:{"B1.5":"déploiement et tests de services web et de base de données (Apache, nginx, MariaDB avec phpMyAdmin).","B2.1":"architecture web redondante avec répartition de charge.","B2.2":"installation de Docker sur Linux et Windows, déploiement d’applications multi‑conteneurs avec docker compose.","B2.3":"supervision avec Portainer, diagnostic par logs, network inspect et nslookup, résolution d’un conflit de port, tests de coupure d’un serveur.","B3.4":"la continuité de service est prouvée : le site reste disponible quand un serveur tombe.","B3.5":"isolation des flux entre réseaux Docker distincts."}},
+{id:"P3",type:"TP",titre:"Pare‑feu Stormshield : NAT, filtrage, DMZ",
+ ctx:"Mise en place d’un pare‑feu Stormshield (VM sur Proxmox) pour une agence : interfaces OUT, IN et DMZ1, VLAN LAN 453 et DMZ 493.",
+ etapes:["Configuration des interfaces et du plan d’adressage.","NAT et règles de filtrage entre LAN, DMZ et sortie.","Tests de connectivité."],
+ tech:["Stormshield","Proxmox","VLAN"],
+ comp:["B2.1","B2.2","B3.5"],
+ just:{"B2.2":"installation et configuration du pare‑feu.","B3.5":"cloisonnement LAN / DMZ par règles de filtrage."}},
+{id:"P4",type:"TP",titre:"AeroLink Tech : contrôleur de domaine Hyper‑V",
+ ctx:"Déploiement du domaine aerolink.sio sur Windows Server 2025 avec Hyper‑V imbriqué.",
+ etapes:["Création des VM et IP fixe du contrôleur de domaine.","Installation d’AD DS et création du domaine."],
+ tech:["Windows Server 2025","Hyper‑V","Active Directory"],
+ comp:["B1.5","B2.2"],
+ just:{"B1.5":"service d’annuaire mis à disposition.","B2.2":"installation et configuration du domaine."}},
+{id:"P5",type:"TP",titre:"AGDLP : comptes, groupes et partages",
+ ctx:"Gestion des droits selon le modèle AGDLP, y compris en PowerShell (80 utilisateurs depuis un CSV, rôle DHCP).",
+ etapes:["Jonction du poste Windows 11 au domaine, RSAT.","OU, groupes globaux et locaux, permissions NTFS, partages."],
+ tech:["PowerShell","Active Directory","DHCP","NTFS"],
+ comp:["B1.5","B2.3","B3.4"],
+ just:{"B3.4":"droits d’accès par groupes pour garantir la confidentialité."}},
+{id:"P6",type:"AP 2ème année",titre:"MSC Croisières : réseau informatique du pont n°7",
+ ctx:"Projet en cours depuis septembre 2026 : mise en place d’un prototype du réseau informatique du pont n°7 d’un paquebot MSC World Class (commande confiée aux Chantiers de l’Atlantique, Saint‑Nazaire). Le réseau sépare le personnel navigant, les croisiéristes et l’administration, avec accès Internet, filtrage et annuaire Active Directory. Maquette sous Packet Tracer, puis transposition sur une baie physique avec des machines virtuelles Proxmox.",
+ etapes:["<b>Analyse et organisation</b> : analyse du cahier des charges (3 réseaux IP, 3 VLAN), recensement des besoins en formation, réponse au cahier des charges, découpage du projet en tâches.","<b>Plan d’adressage et VLAN</b> : VLAN 481 (gestion de bord, 10.10.10.0/24), VLAN 482 (croisiéristes, 172.31.1.0/24) et VLAN 483 (administration, 192.168.10.0/24) ; switch avec ports access et trunk 802.1Q.","<b>Routeur (router‑on‑a‑stick)</b> : sous‑interfaces par VLAN, serveur DHCP pour chaque réseau, NAT avec surcharge vers Internet.","<b>Filtrage (ACL)</b> : les croisiéristes ne peuvent pas accéder au réseau de gestion de bord ni au VLAN d’administration, et l’administration des équipements est limitée au VLAN 483 (accès SSH).","<b>Wi‑Fi multi‑SSID</b> : une borne diffusant deux SSID en WPA2 (gestion_bord et croisière), chacun associé à son VLAN.","<b>Tests de recette</b> : attribution des adresses IP, communication entre VLAN, accès Wi‑Fi aux ressources.","<b>Annuaire Active Directory (en cours)</b> : contrôleur de domaine Windows Server 2025 (europa.msc), DNS, arborescence d’OU, méthode AGDLP et partages sécurisés."],
+ docs:[["Analyse du cahier des charges",""],["Réponse au cahier des charges",""],["Besoins en formation",""],["Plan d’adressage IP",""],["Configuration du routeur et du switch",""]],
+ tech:["Packet Tracer","Cisco IOS","VLAN 802.1Q","DHCP","NAT","ACL","Wi‑Fi WPA2","Windows Server 2025","Active Directory","Proxmox"],
+ comp:["B1.1","B1.4","B1.5","B2.1","B2.2","B3.5"],
+ just:{"B1.1":"recensement des ressources (adressage IP, inventaire des machines virtuelles) et habilitations par groupes (AGDLP).","B1.4":"analyse du cahier des charges, découpage en tâches et suivi de l’avancement du projet en équipe.","B1.5":"déploiement du réseau (DHCP, NAT, Wi‑Fi) et tests de recette.","B2.1":"conception du plan d’adressage et de la segmentation en trois VLAN.","B2.2":"configuration et test du switch, du routeur et de la borne Wi‑Fi.","B3.5":"ACL de cloisonnement entre croisiéristes, gestion de bord et administration, accès SSH restreint."}},
+{id:"V",type:"Veille",titre:"Wi‑Fi 7 en entreprise et arrivée du Wi‑Fi 8",
+ ctx:"Veille sur l’adoption du Wi‑Fi 7 en entreprise (chiffres 2026) et sur la préparation du Wi‑Fi 8 (802.11bn).",
+ etapes:[],tech:["Wi‑Fi 7","Wi‑Fi 8","WPA3"],comp:["B1.6","B2.1"],
+ just:{"B1.6":"veille régulière pour suivre l’évolution des technologies.","B2.1":"anticipation des besoins en infrastructure (bornes, commutateurs multigigabit)."}},
+{id:"V2",type:"Veille",titre:"VMware (Broadcom) : sortie vers Proxmox VE",
+ ctx:"Veille sur la hausse des licences VMware après le rachat par Broadcom et la migration d’organisations vers Proxmox VE, en lien avec mon stage à La Joliverie.",
+ etapes:[],tech:["VMware","Proxmox VE","Virtualisation"],comp:["B1.6","B2.1"],
+ just:{"B1.6":"veille datée sur un sujet d’actualité directement lié à mon stage.","B2.1":"choix d’une plateforme de virtualisation selon le coût, les licences et le risque de dépendance."}},
+{id:"S1",type:"Stage 1ère année",titre:"La Joliverie : infrastructure de virtualisation Proxmox VE",
+ ctx:"Stage du 25 mai au 19 juin 2026 (4 semaines) à La Joliverie, tuteurs Hanin Mahious et Jérôme Faucher. Suite à la hausse des licences VMware, l’établissement migre son infrastructure de TP vers Proxmox VE : ma mission était d’installer, configurer et documenter le serveur de virtualisation utilisé par les étudiants.",
+ etapes:["<b>Installation de Proxmox VE</b> : configuration du BIOS, installation de l’hyperviseur, réseau de gestion sur le VLAN 426, pool ZFS en RAID1 sur deux disques SAS.","<b>Stockage ZFS</b> : deux datasets isolés (production et lab), compression activée, tests de redondance.","<b>Machines virtuelles</b> : Windows Server 2022 (production) et Rocky Linux 9 (test), pilotes VirtIO, réseau sur le VLAN 426, tests de connectivité et de performance.","<b>Utilisateurs et droits</b> : 10 comptes Linux PAM répartis en trois profils (administrateurs, opérateurs, lecture seule), avec tests d’authentification et d’autorisation.","<b>Documentation</b> : guides d’installation et d’administration avec captures d’écran annotées.","<b>Adaptation</b> : le stockage SAN Dell EMC NX3240 n’a pas pu être configuré (switch Cisco non finalisé), le projet a donc été ajusté avec un stockage local ZFS."],
+ tech:["Proxmox VE","ZFS RAID1","Windows Server 2022","Rocky Linux 9","VirtIO","VLAN","Linux PAM"],
+ comp:["B1.1","B1.5","B2.1","B2.2","B3.4"],
+ just:{"B1.1":"habilitations par profil mises en place et testées, redondance du stockage vérifiée, procédures documentées.","B1.5":"plateforme de virtualisation déployée et mise à disposition des étudiants pour leurs TP, avec guides d’administration.","B2.1":"choix de Proxmox en remplacement de VMware, séparation production / lab.","B2.2":"installation, configuration et tests de l’hyperviseur, du stockage et des machines virtuelles.","B3.4":"RAID1 miroir et contrôle d’intégrité ZFS pour la disponibilité des données, droits par rôle pour la confidentialité."}},
+{id:"S2",type:"Stage 2ème année",titre:"Stage à venir",ctx:"Stage de deuxième année à effectuer. La fiche sera complétée à l’issue du stage (entreprise, missions, compétences).",etapes:[],tech:[],comp:[],just:{}}
+];
+
+function E(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function cn(c){var r=COMP.filter(function(x){return x[0]===c})[0];return r?r[1]:c}
+function chips(a,k){return a.map(function(t){return '<span class="chip'+(k?' k':'')+'">'+E(t)+'</span>'}).join("")}
+function R(id){return REAL.filter(function(r){return r.id===id})[0]}
+function fiche(r){
+ var h='<div class="card"><span class="chip k">'+E(r.type)+'</span><h3>'+E(r.titre)+'</h3>';
+ if(r.ctx)h+='<div class="lbl">Contexte</div><p>'+E(r.ctx)+'</p>';
+ if(r.etapes.length)h+='<div class="lbl">Réalisation</div><ol>'+r.etapes.map(function(e){return '<li>'+e+'</li>'}).join("")+'</ol>';
+ if(r.tech.length)h+='<div class="lbl">Technologies</div>'+chips(r.tech,1);
+ h+='<div class="lbl">Compétences mises en œuvre</div>';
+ if(r.comp.length)h+='<ul>'+r.comp.map(function(c){return '<li><span class="chip">'+c+'</span>'+E(cn(c))+(r.just[c]?' : <span class="todo">'+E(r.just[c])+'</span>':'')+'</li>'}).join("")+'</ul>';
+ else h+='<p class="todo">Compétences à renseigner à l’issue du stage.</p>';
+ return h+(r.docs?'<div class="lbl">Comptes rendus (PDF)</div><ul>'+r.docs.map(function(d){return '<li><a href="'+(d[1]||"#")+'">'+E(d[0])+'</a></li>'}).join("")+'</ul>':(r.etapes.length?'<p><a href="#">Voir le compte rendu (PDF)</a></p>':''))+'</div>';
+}
+function veilleHTML(){
+ var L=function(a){return '<ul>'+a.map(function(x){return '<li>'+x+'</li>'}).join("")+'</ul>'};
+ var J=[
+ ["9 nov. 2026","ICTjournal","La Vallée d’Aoste fait passer ses services d’alerte météo de VMware à Proxmox.","https://www.ictjournal.ch/news/2026-11-09/meteo-et-alertes-la-vallee-daoste-passe-de-vmware-a-proxmox"],
+ ["28 sept. 2026","Stackscale","Point sur les licences VMware en 2026 : retour annoncé mais non confirmé d’une offre vSphere Standard facturée au cœur.","https://www.stackscale.com/blog/vmware-licensing-2026/"],
+ ["10 sept. 2026","SDxCentral","Broadcom retire de ses pages publiques le kit VDDK, utilisé par des outils de migration concurrents.","https://www.sdxcentral.com/news/broadcom-yanks-vmware-migration-tool/"],
+ ["10 sept. 2026","IDC","Au 2e trimestre 2026, le Wi‑Fi 7 pèse 53 % des ventes de points d’accès d’entreprise.","https://idc.com/resource-center/blog/enterprise-wlan-market-grows-23-2-to-3-2-billion-in-2q26-driven-by-accelerating-wi-fi-7-adoption"],
+ ["Août–sept. 2026","ABI Research","Wi‑Fi 8 : brouillon 2.0 soumis au vote et premier Plugfest de pré‑certification.","https://www.abiresearch.com/market-research/insight/7788568-wi-fi-8-presents-both-lucrative-opportunit"],
+ ["28 janv. 2026","Dell’Oro Group","Wi‑Fi 7 attendu chez plus de 90 % du marché, avec des prix exceptionnellement bas.","https://www.delloro.com/?p=3301"],
+ ["2026","It’s FOSS","Tesco prépare sa sortie de VMware vers Proxmox après la fin du support de ses licences perpétuelles.","https://itsfoss.com/news/tesco-vmware-exit/"]
+ ];
+ return '<h2>Veille technologique</h2><p class="sub">Deux sujets suivis : le Wi‑Fi en entreprise (du Wi‑Fi 7 au Wi‑Fi 8) et la sortie de VMware vers Proxmox VE. Mise à jour : décembre 2026.</p>'
+ +'<div class="card" style="margin-bottom:8px"><h3>Ma méthodologie de veille</h3>'
+ +'<div class="lbl">Sources</div><p>Presse spécialisée (Le Monde Informatique), études d’analystes (IDC, Dell’Oro Group, ABI Research), presse technique (SDxCentral) et sites officiels (Wi‑Fi Alliance, Proxmox, éditeurs).</p>'
+ +'<div class="lbl">Outils</div><p>Alertes Google sur « Wi‑Fi 8 » et « VMware Proxmox », newsletters des sites suivis, favoris classés par sujet.</p>'
+ +'<div class="lbl">Fréquence</div><p>Deux fois par semaine, environ 15 minutes, et mise à jour du journal à chaque article retenu.</p>'
+ +'<div class="lbl">Traitement</div><p>Pour chaque article : date, source, résumé en deux lignes avec mes mots, puis lien avec une compétence du référentiel (journal de veille ci‑dessous).</p>'
+ +'<div class="lbl">Esprit critique</div><p>Je recoupe l’information avec au moins une autre source et je distingue ce qui est confirmé, ce qui est une annonce commerciale et ce qui est une rumeur. Exemple : le retour de vSphere Standard n’est pas confirmé par Broadcom, je l’ai noté comme tel.</p>'
+ +chips(["B1.6"])+'</div>'
+ +'<h3>Sujet 1 · Le Wi‑Fi 7 s’installe en entreprise, le Wi‑Fi 8 se prépare</h3><div class="grid">'
+ +'<div class="card"><h3>Le constat</h3><p>Le Wi‑Fi 7 est devenu la génération la plus achetée en entreprise. Selon IDC, il représente 53 % des ventes de points d’accès d’entreprise au 2e trimestre 2026, contre 44,5 % au 1er trimestre et moins de 1 % début 2024. Le marché WLAN d’entreprise progresse de 23,2 % (3,2 milliards de dollars), avec +32,2 % en Europe, Moyen‑Orient et Afrique.</p><p>Trois moteurs : des prix devenus comparables au Wi‑Fi 6E, les besoins de débit liés à l’IA et au cloud, et le renouvellement des réseaux de campus avec des commutateurs multigigabit. Dell’Oro anticipait dès janvier 2026 une adoption par plus de 90 % du marché.</p></div>'
+ +'<div class="card"><h3>Les 3 points clés du Wi‑Fi 7</h3>'+L(["<b>Vitesse : Multi‑Link Operation (MLO).</b> Un appareil utilise plusieurs fréquences en même temps, ce qui augmente le débit et limite les coupures.","<b>Moins d’embouteillages : canaux de 320 MHz.</b> Ils sont deux fois plus larges que les 160 MHz du Wi‑Fi 6.","<b>Sécurité : WPA3 obligatoire.</b> Le chiffrement WPA3 est exigé dans la certification Wi‑Fi 7."])+'</div>'
+ +'<div class="card"><h3>Ce qui arrive : le Wi‑Fi 8 (802.11bn)</h3><p>Le Wi‑Fi 8 change d’objectif : la fiabilité plutôt que la vitesse. Son débit théorique maximal reste celui du Wi‑Fi 7 ; il vise une latence plus stable, moins de pertes de paquets et une meilleure coordination entre bornes.</p>'+L(["Brouillon 2.0 soumis au vote en août 2026, premier Plugfest de pré‑certification en septembre 2026.","Certification Wi‑Fi Alliance prévue en janvier 2028, ratification IEEE en mai 2028.","Premiers produits grand public fabriqués sur brouillon attendus fin 2026 ou en 2027."])+'</div>'
+ +'</div><div class="card" style="margin-top:16px"><h3>Intérêt pour mon parcours SISR</h3><p>Comme technicien réseau, je devrai gérer le renouvellement des parcs. Installer du Wi‑Fi 7 demande aussi de moderniser les commutateurs vers du multigigabit pour que les câbles ne deviennent pas un goulot d’étranglement. Le Wi‑Fi 8 étant attendu à partir de 2028, un déploiement Wi‑Fi 7 aujourd’hui reste cohérent et ne m’oblige pas à attendre.</p>'+chips(R("V").comp)+'</div>'
+ +'<h3 style="margin-top:34px">Sujet 2 · VMware (Broadcom) : les organisations migrent vers Proxmox VE</h3><div class="grid">'
+ +'<div class="card"><h3>Le constat</h3><p>Depuis le rachat de VMware par Broadcom, les licences ont fortement augmenté et plusieurs organisations quittent la plateforme. Tesco, par exemple, prépare sa migration vers Proxmox après la fin du support de ses licences perpétuelles en janvier 2026, et la Vallée d’Aoste a migré son système d’alertes en novembre 2026.</p><p>C’est exactement la situation de mon stage à La Joliverie : l’établissement quitte VMware à cause du coût des licences et déploie Proxmox VE pour les TP.</p></div>'
+ +'<div class="card"><h3>L’actualité de l’automne 2026</h3>'+L(["<b>Septembre :</b> Broadcom retire de ses pages publiques le kit VDDK, que des éditeurs concurrents utilisent dans leurs outils de migration. Broadcom répond que cet outil est prévu pour la sauvegarde, pas pour la migration ; des éditeurs rappellent qu’il existe des solutions de transfert qui s’en passent.","<b>Septembre :</b> selon des informations non confirmées, Broadcom préparerait le retour de vSphere Standard en abonnement, facturé au cœur avec un minimum de 16 cœurs par processeur. Prix et conditions non publiés.","<b>Côté Proxmox :</b> un outil d’import intégré permet de migrer des machines virtuelles depuis un serveur ESXi."])+'</div>'
+ +'</div><div class="card" style="margin-top:16px"><h3>Intérêt pour mon parcours SISR</h3><p>Pendant mon stage j’ai installé et configuré Proxmox VE ; la suite logique est la migration des machines virtuelles existantes. Une migration se prépare : inventaire des VM, sauvegarde et test de restauration, import, vérification, puis bascule. Le retrait de VDDK montre aussi qu’un éditeur peut changer ses conditions du jour au lendemain, d’où l’intérêt de privilégier des formats et outils ouverts.</p>'+chips(R("V2").comp)+'</div>'
+ +'<h3 style="margin-top:34px">Journal de veille</h3><p class="sub">Articles consultés, classés du plus récent au plus ancien.</p><div class="wrap"><table><tr><th>Date</th><th>Source</th><th>À retenir</th></tr>'+J.map(function(j){return '<tr><td>'+j[0]+'</td><td><a href="'+j[3]+'" target="_blank" rel="noopener">'+j[1]+'</a></td><td>'+j[2]+'</td></tr>'}).join("")+'</table></div>';
+}
+
+function page(id){
+ if(id==="accueil")return '<div class="hero"><h1>Lylian Lemaitre</h1><p>Étudiant en BTS SIO option SISR. Je me spécialise dans l’administration systèmes, les réseaux et la cybersécurité.</p><a class="btn" href="#projets">Voir mes projets</a><a class="btn alt" href="#contact">Me contacter</a><div class="stats"><div><b>2</b>projets majeurs</div><div><b>3</b>TP d’infrastructure</div><div><b>14</b>compétences suivies</div></div></div>'
+ +'<h2>Profil</h2><div class="grid"><div class="card"><h3>Parcours</h3><p>Formation BTS Services informatiques aux organisations, option Solutions d’infrastructure, systèmes et réseaux.</p></div><div class="card"><h3>Domaines d’intérêt</h3>'+chips(["Windows Server","Active Directory","Linux Rocky","Docker","Pare‑feu Stormshield","Scripting PowerShell / Python","Virtualisation Proxmox / Hyper‑V"])+'</div><div class="card"><h3>Documents</h3><p><a href="#e5">Tableau de synthèse E5</a></p></div></div>'
+ +'<h2>Dernières réalisations</h2><div class="grid">'+["P1","P2"].map(function(i){var r=R(i);return '<div class="card"><h3>'+E(r.titre)+'</h3><p>'+E(r.ctx)+'</p>'+chips(r.tech.slice(0,4),1)+'<p><a href="#projets">Voir la fiche</a></p></div>'}).join("")+'</div>';
+ if(id==="veille")return veilleHTML();
+ if(id==="stage"){return '<h2>Stages</h2><p class="sub">Une fiche par stage, avec les compétences explicitées par rapport à la situation professionnelle.</p><div class="grid">'+["S1","S2"].map(function(i){return fiche(R(i))}).join("")+'</div>'}
+ if(id==="projets")return '<h2>Mes projets SIO SISR</h2><p class="sub">Projets et travaux pratiques systèmes et réseaux.</p><div class="grid">'+["P1","P2","P3","P4","P5","P6"].map(function(i){return fiche(R(i))}).join("")+'</div>';
+ if(id==="contact")return '<h2>Contact</h2><p class="sub">Utilisez ce formulaire pour m’envoyer vos questions ou proposer un stage.</p><form onsubmit="return send(this)"><label>Nom<input name="n" required></label><label>E‑mail<input name="e" type="email" required></label><label>Message<textarea name="m" rows="6" required></textarea></label><button class="btn d" type="submit">Envoyer</button></form>';
+ if(id==="e5"){
+  var h='<h2>Épreuve E5 et synthèse</h2><p class="sub">Chaque croix renvoie à une situation présentée sur ce site.</p><p><a class="btn d" href="#e5" onclick="return dlE5()">Télécharger le tableau de synthèse E5</a><button class="btn d" onclick="window.print()">Imprimer</button></p><div class="wrap"><table><tr><th>Compétence</th>'+REAL.map(function(r){return '<th title="'+E(r.titre)+'">'+r.id+'</th>'}).join("")+'</tr>';
+  BLOC.forEach(function(b){h+='<tr class="bl"><td colspan="'+(REAL.length+1)+'">'+b[1]+'</td></tr>';COMP.filter(function(c){return c[0].indexOf(b[0])===0}).forEach(function(c){h+='<tr><td>'+c[0]+' · '+E(c[1])+'</td>'+REAL.map(function(r){return '<td class="c">'+(r.comp.indexOf(c[0])>-1?"✔":"")+'</td>'}).join("")+'</tr>'})});
+  return h+'</table></div><p class="sub" style="margin-top:14px">'+REAL.map(function(r){return '<b>'+r.id+'</b> '+E(r.titre)}).join(" · ")+'</p>';}
+}
+var E5_B64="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";
+function dlE5(){
+ try{
+  var bin=atob(E5_B64),a=new Uint8Array(bin.length);
+  for(var i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);
+  var blob=new Blob([a],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"});
+  var l=document.createElement("a");
+  l.href=URL.createObjectURL(blob);
+  l.download="e5-tableau-de-synthese_lylian_lemaitre.xlsx";
+  document.body.appendChild(l);l.click();document.body.removeChild(l);
+  setTimeout(function(){URL.revokeObjectURL(l.href)},1000);
+ }catch(e){alert("Téléchargement impossible.")}
+ return false;
+}
+var MAIL="lylianlemaitre2@gmail.com";
+function send(f){location.href="mailto:"+MAIL+"?subject="+encodeURIComponent("Contact portfolio : "+f.n.value)+"&body="+encodeURIComponent(f.m.value+"\n\n"+f.n.value+" ("+f.e.value+")");return false}
+function show(){
+ var id=(location.hash||"#accueil").slice(1);
+ if(!TABS.some(function(t){return t[0]===id}))id="accueil";
+ document.getElementById("nav").innerHTML='<a class="logo t" href="#accueil" style="color:inherit">Lylian Lemaitre <span>|</span> Portfolio BTS SIO SISR</a>'+TABS.map(function(t){return '<a class="t'+(t[0]===id?' on':'')+'" href="#'+t[0]+'">'+t[1]+'</a>'}).join("");
+ document.getElementById("main").innerHTML=page(id);
+ window.scrollTo(0,0);
+}
+window.addEventListener("hashchange",show);show();
+</script>
+</body>
+</html>
